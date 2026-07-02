@@ -5,7 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 class CalculatorState {
-    // This will hold the entire expression string shown to the user (e.g., "3+3")
     var displayValue by mutableStateOf("0")
     private var isCalculated = false
 
@@ -23,10 +22,8 @@ class CalculatorState {
             isCalculated = false
         }
 
-        // Prevent adding multiple operators consecutively
         val lastChar = displayValue.lastOrNull()?.toString()
         if (lastChar in listOf("+", "-", "*", "/")) {
-            // Replace the last operator with the new one
             displayValue = displayValue.dropLast(1) + operator
         } else {
             displayValue += operator
@@ -39,13 +36,11 @@ class CalculatorState {
     }
 
     fun onCalculatePressed() {
-        // Basic parser to evaluate the sequential expression (e.g., "3+3" or "10-2*5")
         val tokens = parseExpression(displayValue)
         if (tokens.isEmpty()) return
 
         try {
             val result = evaluateTokens(tokens)
-            // Format result to remove trailing .0 if it's a whole number
             displayValue = if (result % 1 == 0.0) result.toInt().toString() else result.toString()
             isCalculated = true
         } catch (e: Exception) {
@@ -54,7 +49,6 @@ class CalculatorState {
         }
     }
 
-    // Splits string into numbers and operators safely
     private fun parseExpression(expr: String): List<String> {
         val result = mutableListOf<String>()
         var numberAccumulator = ""
@@ -76,7 +70,6 @@ class CalculatorState {
         return result
     }
 
-    // Evaluates math operations linearly left-to-right
     private fun evaluateTokens(tokens: List<String>): Double {
         if (tokens.isEmpty()) return 0.0
 
