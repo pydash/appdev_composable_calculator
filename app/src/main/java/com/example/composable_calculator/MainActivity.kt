@@ -46,6 +46,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun CalculatorScreen(modifier: Modifier = Modifier) {
+    // Calculator Screen
     val state = remember { CalculatorState() }
 
     Column(
